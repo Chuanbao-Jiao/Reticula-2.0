@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reticula Studio 2.0 · 便携版</title><link rel="stylesheet" href="style.css"><script defer src="draw.js"></script><script defer src="tiles.js"></script><script defer src="editor.js"></script><script defer src="app.js"></script></head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 36 38" width="32" height="36" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M18 2 33 11 33 27 18 36 3 27 3 11Z M3 11 18 20 33 11 M18 20V36 M3 27 18 2 33 27Z"/><g fill="currentColor"><circle cx="18" cy="20" r="2.5"/><circle cx="18" cy="3" r="2.4"/><circle cx="3" cy="27" r="2.4"/><circle cx="33" cy="27" r="2.4"/></g></svg>Reticula</div>
+<span class="sub">Studio　2.0</span>
+<button id="open" data-icon="folder">打开文件</button><input id="files" type="file" hidden multiple accept=".cgd,.pgr,.ds,.key,.arc,.reticula,.txt">
+<button id="paste" data-icon="edit">输入结构</button>
+<button id="save" data-icon="save">保存项目</button>
+<div class="spacer"></div><span class="local"><b></b>离线便携版</span>
+<button id="tools" data-icon="grid">计算设置</button><button id="export" class="primary" data-icon="down">导出</button>
+</header>
+<main>
+<aside id="left"><div class="pad">
+<div class="row"><strong>结构库</strong><div class="spacer"></div><small id="total"></small></div>
+<div class="search"><span data-icon="search"></span><input type="search" placeholder="搜索 dia、qtz、空间群…" id="query"><kbd>/</kbd></div>
+<div class="seg" id="tab"><button data-lib="tile" class="on">铺砌</button><button data-lib="key">网络</button><button data-lib="user">我的</button></div>
+<div class="row library-label"><span id="scope">常用结构</span><button id="stars" title="仅显示收藏" data-icon="star"></button></div>
+</div><div id="list"></div>
+<div class="foot"><button id="batch" data-icon="list">批量分析与导出</button></div>
+</aside>
+<section id="view">
+<canvas id="draw"></canvas>
+<div class="title"><div class="row"><h1 id="name">Reticula</h1><span id="badge"></span></div><div id="info"></div></div>
+<div class="vtools"><button id="fit" data-icon="fit" title="适应画布 (F)"></button><button id="rot" data-icon="play" title="自动旋转"></button><button id="expand" data-icon="expand" title="专注模式 (Tab)"></button></div>
+<div id="tools11" hidden>
+<button data-pen="pick" title="选择单元或面" class="active">选择</button>
+<button data-pen="grow" title="单击一个面，添加共面邻居">生长</button>
+<button data-pen="erase" title="单击删除单个铺砌">删除</button>
+<hr>
+<button id="undo" title="撤销 Ctrl+Z" aria-label="撤销">↶</button>
+<button id="redo" title="重做 Ctrl+Y" aria-label="重做">↷</button>
+</div>
+<div id="status" hidden></div>
+<div class="axes"><canvas id="axes" width="184" height="184"></canvas></div>
+<div class="tray"><button data-axis="iso" data-icon="cube">轴测</button><i></i><button data-axis="a">a</button><button data-axis="b">b</button><button data-axis="c">c</button><i></i><button id="minus">−</button><span id="zoom">100%</span><button id="plus">+</button></div>
+<div id="stat"></div><div id="inspect" hidden></div>
+</section>
+<aside id="right"><div class="tabs"><button class="active" id="design">绘图</button><button id="analysis">Systre 分析</button></div>
+<div class="scroll" id="options">
+<section id="tileEdit" hidden>
+ <div class="row"><strong id="tileId">单元编辑</strong><div class="spacer"></div><button id="endEdit" title="取消选择">×</button></div>
+ <div id="tileCoords"></div>
+ <div class="row tintRow"><label for="tint">单块颜色</label><input id="tint" type="color"><input id="hex" type="text" spellcheck="false" maxlength="7" aria-label="单块颜色 HEX"><button id="inherit" class="link">随类别</button></div>
+ <div id="swatches"></div>
+ <div class="row faceRow"><label for="direction">生长面</label><select id="direction"></select></div>
+ <div id="adjacent"></div>
+ <div class="editGrid">
+  <button class="primary" id="growOne">沿此面生长</button><button id="growShell">补齐邻居</button>
+  <button id="solo">仅看此块</button><button id="omit">隐藏此块</button>
+ </div>
+ <button id="deleteOne">删除此块　Del</button>
+</section>
+<section id="tileOps" hidden>
+ <div class="row"><strong>铺砌编辑</strong><div class="spacer"></div><button class="link" id="recover">还原增删</button></div>
+ <div id="editTip"></div>
+ <div class="editGrid"><button id="growAll">向外生长一层</button><button id="showTiles">全部显示</button></div>
+ <div class="row" id="editsLine"><small id="edits"></small><div class="spacer"></div><button class="link" id="clearTints">清除单块色</button></div>
+</section>
+<section><div class="row"><strong>显示模式</strong></div>
+<div class="seg" id="modes"><button data-mode="net">网络</button><button data-mode="tile">铺砌</button><button data-mode="both">叠加</button></div>
+<div class="row btm"><label>超胞</label><div class="spacer"></div><div class="reps"><input id="a" type="number" min="1" max="8" value="1"> × <input id="b" type="number" min="1" max="8" value="1"> × <input id="c" type="number" min="1" max="8" value="1"></div></div>
+<label class="row btm">晶胞边框<div class="spacer"></div><input type="color" id="frame"><input type="checkbox" id="box"></label>
+</section>
+<section><div class="row"><strong>配色</strong><div class="spacer"></div><button class="link" id="reset">重置样式</button></div><div class="themes" id="themes"></div>
+<div class="row btm">背景<div class="spacer"></div><button id="white">纯白</button><button id="black">深色</button><input id="bg" type="color"></div>
+</section>
+<section id="tileSection"><div class="row"><strong>类别配色</strong><div class="spacer"></div><button class="link" id="all">全部显示</button></div><div id="tiletypes"></div>
+<div id="tilesliders"></div><div class="row btm">棱线颜色<div class="spacer"></div><input type="color" id="line"></div>
+</section>
+<section id="netSection"><div class="row"><strong>网络骨架</strong><div class="spacer"></div>节点<input id="node" type="color">连线<input id="rod" type="color"></div><div id="netsliders"></div>
+<label class="row btm">补全边界配位<div class="spacer"></div><input type="checkbox" id="ends"></label>
+<label class="row btm">按连接度着色<div class="spacer"></div><input type="checkbox" id="byDeg"></label><div id="degrees"></div></section>
+<section><strong>光照与材质</strong><div id="lights"></div></section>
+</div>
+<div id="results" class="scroll" hidden><section id="metrics"></section><section><div class="row"><strong>原始输出</strong><div class="spacer"></div><button id="copylog" class="link">复制</button><button id="out" class="link">保存</button></div><pre id="log"></pre></section></div>
+</aside>
+</main>
+<footer><span id="state">正在加载内置结构库…</span><div class="spacer"></div><span>拖动旋转　·　滚轮缩放　·　右键平移　·　单击拾取　·　双击复位</span><div class="spacer"></div><button id="help">使用说明</button><button id="quit">退出</button></footer>
+<dialog id="modal"><div class="row"><h2 id="heading"></h2><div class="spacer"></div><button id="close" data-icon="x"></button></div><div id="content"></div></dialog>
+<div id="toast" hidden></div>
+</body></html>

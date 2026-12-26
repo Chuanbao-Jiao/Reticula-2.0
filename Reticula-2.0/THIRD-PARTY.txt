@@ -1,0 +1,20 @@
+﻿**Reticula Studio 2.0 | Components, Sources, and Scope of Use**
+
+This package is intended for local scientific research and validation; standalone operation means that no external installation is required. Reticula Studio is an independent interface and is not officially endorsed by Gavrog, JetBrains, Python, or RCSR. It does not reimplement the Systre identification algorithm or the 3dt geometric algorithm.
+
+**Gavrog / Olaf Delgado-Friedrichs and contributors**
+https://github.com/odf/gavrog
+https://github.com/odf/gavrog/releases
+app/core/LICENSE contains the original license and third-party notices. Systre.jar, 3dt-Main.jar, and Data/rcsr-3dt.cgd are derived from the Gavrog installation package (Systre 1.2.0 and 3dt 0.6.0 series) and are included as original files. Computation invokes only the required classes; external rendering libraries from the original graphical interface are not included. The adaptation code developed for this package is in app/src/Bridge.java. When structures are cited, the corresponding database source should be acknowledged. The built-in ARC and CGD are historical snapshots only and are not updated online.
+RCSR: M. O'Keeffe et al., Acc. Chem. Res. 41 (2008) 1782–1789. https://doi.org/10.1021/ar800124u
+
+**CPython 3.14.6 x64 / Python Software Foundation and contributors**
+https://www.python.org/downloads/release/python-3146/
+app/py/LICENSE.txt. Only the files required for execution and a subset of the standard library are retained, using relative paths and isolated mode. This directory is not intended as a general-purpose Python environment.
+
+**JetBrains Runtime / OpenJDK 21.0.11 x64, build 21.0.11+1-b1163.116**
+https://github.com/JetBrains/JetBrainsRuntime
+https://github.com/JetBrains/JetBrainsRuntime/tree/cf1f197170a0
+app/jvm/release records the build information. The package uses the Java executable, module image, dependent dynamic libraries, configuration, and a subset of legal notices. It does not include the IDE, CEF native browser, or developer tool programs. The runtime environment is used for headless computation. For the scope of the license and the Classpath Exception, see app/jvm/legal/java.base/LICENSE, ADDITIONAL_LICENSE_INFO, and the legal directories of the respective modules. Rights in the Windows platform runtime libraries belong to their respective providers.
+
+This package does not include the complete corresponding source code for third-party components. The above information is provided for build provenance and does not constitute a relicense of third-party software or databases.
